@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krzysztof Marciniak</title>
+<meta name="description" content="Krzysztof Marciniak: code, CV and contact.">
+<style>
+  @property --h { syntax: "<length>"; inherits: false; initial-value: 0px; }
+  :root { --paper:#f0efed; --ink:#000; --line:1px solid var(--ink); --ease:cubic-bezier(.2,.7,.2,1); }
+  * { box-sizing:border-box; }
+  html { background:var(--paper); color:var(--ink); }
+  body { margin:0; min-height:100vh; display:flex; flex-direction:column; overflow-x:hidden; font:400 1rem/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif; letter-spacing:-0.02em; }
+  .shutter { position:fixed; inset:0; z-index:10; display:grid; grid-template-rows:repeat(8,1fr); pointer-events:none; }
+  .shutter i { background:var(--ink); transform-origin:top; animation:open .7s var(--ease) forwards; animation-delay:calc(var(--k) * 60ms + 100ms); }
+  nav ul { list-style:none; margin:0; padding:0; }
+  nav li { overflow:hidden; border-bottom:var(--line); }
+  nav li:first-child { border-top:var(--line); }
+  nav a { position:relative; isolation:isolate; display:flex; justify-content:space-between; align-items:baseline; gap:1rem; padding:.25rem 1rem; color:inherit; text-decoration:none; text-transform:uppercase; overflow-wrap:anywhere; font-size:clamp(1.5rem,3.2vw,2.25rem); transition:color .25s var(--ease), padding-left .3s var(--ease); animation:rise .8s var(--ease) both; animation-delay:calc(var(--i) * 70ms + 600ms); }
+  nav a span { font-size:1rem; text-transform:none; text-align:right; }
+  nav a::before { content:""; position:absolute; inset:0; z-index:-1; background:var(--ink); transform:translateY(101%); transition:transform .3s var(--ease); }
+  nav a:hover, nav a:focus-visible { color:var(--paper); padding-left:1.75rem; outline:none; }
+  nav a:hover::before, nav a:focus-visible::before { transform:none; }
+  h1 { margin:auto 0 0; padding:2rem 1rem 0; font-weight:400; text-transform:uppercase; font-size:16vw; line-height:.9; letter-spacing:-0.04em; white-space:nowrap; }
+  h1 .line { display:block; overflow:hidden; }
+  h1 .word { display:block; -webkit-mask-image:repeating-linear-gradient(180deg,#000 0,#000 var(--h),transparent var(--h),transparent .1em); mask-image:repeating-linear-gradient(180deg,#000 0,#000 var(--h),transparent var(--h),transparent .1em); --h:.11em; animation:blinds 1.2s var(--ease) backwards; animation-delay:1100ms; }
+  h1 .line + .line .word { animation-delay:1250ms; }
+  @keyframes open { to { transform:scaleY(0); } }
+  @keyframes rise { from { transform:translateY(105%); } }
+  @keyframes blinds { from { --h:0em; } to { --h:.11em; } }
+  @media (prefers-reduced-motion:reduce) { *, *::before { animation:none !important; transition:none !important; } .shutter { display:none; } }
+</style>
+</head>
+<body>
+
+<div class="shutter" aria-hidden="true">
+  <i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i>
+  <i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"></i>
+</div>
+
+<nav>
+  <ul>
+    <li><a style="--i:0" href="https://en.wikipedia.org/wiki/XKeyscore">Signal: xkeyscore.01 <span>What was XKeyscore?</span></a></li>
+    <li><a style="--i:1" rel="me" href="https://github.com/KrzysztofMarciniak">GitHub</a></li>
+    <li><a style="--i:2" rel="me" href="https://www.linkedin.com/in/krzysztofmarciniakit/">LinkedIn</a></li>
+    <li><a style="--i:3" rel="me" href="https://tryhackme.com/p/KrzysztofMar">TryHackMe</a></li>
+    <li><a style="--i:4" rel="me" href="https://leetcode.com/u/krzysztofmarciniak/">LeetCode</a></li>
+  </ul>
+</nav>
+
+<h1>
+  <span class="line"><span class="word">Krzysztof</span></span>
+  <span class="line"><span class="word">Marciniak</span></span>
+</h1>
+
+</body>
+</html>
