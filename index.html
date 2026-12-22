@@ -136,7 +136,7 @@
     try { localStorage.setItem('theme', t); } catch (e) {}
   };
   // address is XOR-encoded, decoded only on a real click
-  document.getElementById('mail').addEventListener('click', function (e) {
+  document.getElementById('email').addEventListener('click', function (e) {
     if (this.dataset.shown) return;
     e.preventDefault();
     if (!e.isTrusted) return;
