@@ -7,12 +7,12 @@
 <meta name="description" content="Krzysztof Marciniak: code, CV and contact.">
 <style>
   @property --h { syntax: "<length>"; inherits: false; initial-value: 0px; }
-  :root { --paper:#f0efed; --ink:#000; --line:1px solid var(--ink); --ease:cubic-bezier(.2,.7,.2,1); }
+  :root { color-scheme:dark; --paper:#0a0a0a; --ink:#c8c8c8; --line:1px solid #444; --ease:cubic-bezier(.2,.7,.2,1); }
   * { box-sizing:border-box; }
   html { background:var(--paper); color:var(--ink); }
-  body { margin:0; min-height:100vh; display:flex; flex-direction:column; overflow-x:hidden; font:400 1rem/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif; letter-spacing:-0.02em; }
+  body { margin:0; min-height:100vh; display:flex; flex-direction:column; overflow-x:hidden; font:400 1rem/1.2 ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace; letter-spacing:-0.02em; }
   .shutter { position:fixed; inset:0; z-index:10; display:grid; grid-template-rows:repeat(8,1fr); pointer-events:none; }
-  .shutter i { background:var(--ink); transform-origin:top; animation:open .7s var(--ease) forwards; animation-delay:calc(var(--k) * 60ms + 100ms); }
+  .shutter i { background:var(--slat); transform-origin:top; animation:open .7s var(--ease) forwards; animation-delay:calc(var(--k) * 60ms + 100ms); }
   nav ul { list-style:none; margin:0; padding:0; }
   nav li { overflow:hidden; border-bottom:var(--line); }
   nav li:first-child { border-top:var(--line); }
@@ -29,7 +29,14 @@
   @keyframes rise { from { transform:translateY(105%); } }
   @keyframes blinds { from { --h:0em; } to { --h:.11em; } }
   @media (prefers-reduced-motion:reduce) { *, *::before { animation:none !important; transition:none !important; } .shutter { display:none; } }
+  :root { --slat:#1c1c1c; }
+  :root[data-theme="light"] { color-scheme:light; --paper:#f0efed; --ink:#000; --line:1px solid #000; --slat:#000; }
+  #theme { align-self:flex-end; margin:1rem; padding:.25rem .75rem; font:inherit; color:var(--ink); background:var(--paper); border:var(--line); cursor:pointer; text-transform:uppercase; }
+  #theme:hover, #theme:focus-visible { color:var(--paper); background:var(--ink); }
 </style>
+<script>
+  try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
+</script>
 </head>
 <body>
 
@@ -46,6 +53,8 @@
     <li><a style="--i:3" rel="me" href="https://www.linkedin.com/in/krzysztofmarciniakit/">LinkedIn</a></li>
     <li><a style="--i:4" rel="me" href="https://tryhackme.com/p/KrzysztofMar">TryHackMe</a></li>
     <li><a style="--i:5" rel="me" href="https://leetcode.com/u/krzysztofmarciniak/">LeetCode</a></li>
+    <li><a style="--i:6" href="https://github.com/KrzysztofMarciniak/KrzysztofMarciniak.github.io">Source <span>website</span></a></li>
+    <li><a style="--i:7" href="https://github.com/KrzysztofMarciniak/cgit-config">Source <span>cgit</span></a></li>
   </ul>
 </nav>
 
@@ -54,5 +63,15 @@
   <span class="line"><span class="word">Marciniak</span></span>
 </h1>
 
+<button id="theme" type="button">Light / Dark</button>
+
+<script>
+  document.getElementById('theme').onclick = function () {
+    var r = document.documentElement;
+    var t = r.dataset.theme === 'light' ? 'dark' : 'light';
+    r.dataset.theme = t;
+    try { localStorage.setItem('theme', t); } catch (e) {}
+  };
+</script>
 </body>
 </html>
