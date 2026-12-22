@@ -67,7 +67,8 @@
 <nav>
   <ul>
     <li><a style="--i:0" href="https://signal.org/"><i aria-hidden="true">&#xf075;</i><b>Signal: xkeyscore.01</b></a></li>
-    <li><a style="--i:1" id="mail" href="#" role="button"><i aria-hidden="true">&#xf0e0;</i><b>Mail</b> <span>click to view</span></a></li>
+    <li><a style="--i:1" id="email" href="#" role="button"><i aria-hidden="true">&#xf0e0;</i><b>Mail</b> <span>click to view</span></a></li>
+    <li><a style="--i:1.5" href="https://cal.com/krzysztofmarciniak/30min"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:-.125em"><path d="M3 5h18v16H3zM3 10h18M8 2v5M16 2v5"/></svg></i><b>Meeting</b> <span>schedule 30 min</span></a></li>
     <li><a style="--i:2" rel="me" href="https://github.com/KrzysztofMarciniak"><i aria-hidden="true">&#xf09b;</i><b>GitHub</b></a></li>
 <li><a style="--i:3" rel="me" href="https://git.kmarciniak.pl/"><i aria-hidden="true">&#xf1d3;</i><b>cgit</b> <span>GitHub mirror</span></a></li>
     <li><a style="--i:4" rel="me" href="https://www.linkedin.com/in/krzysztofmarciniakit/"><i aria-hidden="true">&#xf0e1;</i><b>LinkedIn</b></a></li>
@@ -134,16 +135,17 @@
     r.dataset.theme = t;
     try { localStorage.setItem('theme', t); } catch (e) {}
   };
-  // placeholder: change user and domain
-  document.getElementById('mail').onclick = function (e) {
+  // address is XOR-encoded, decoded only on a real click
+  document.getElementById('mail').addEventListener('click', function (e) {
     if (this.dataset.shown) return;
     e.preventDefault();
-    var a = ['you', ['example', 'com'].join('.')].join(String.fromCharCode(64));
+    if (!e.isTrusted) return;
+    var a = String.fromCharCode.apply(null, [124,101,109,110,100,109,99,120,113,87,100,114,112,113,118,98,123,99,57,114,122,118,126,123].map(function (c) { return c ^ 23; }));
     this.href = 'mailto:' + a;
     this.querySelector('span').textContent = a;
     this.removeAttribute('role');
     this.dataset.shown = 1;
-  };
+  });
 </script>
 </body>
 </html>
