@@ -31,8 +31,16 @@
   @media (prefers-reduced-motion:reduce) { *, *::before { animation:none !important; transition:none !important; } .shutter { display:none; } }
   :root { --slat:#1c1c1c; }
   :root[data-theme="light"] { color-scheme:light; --paper:#f0efed; --ink:#000; --line:1px solid #000; --slat:#000; }
-  #theme { align-self:flex-end; margin:1rem; padding:.25rem .75rem; font:inherit; color:var(--ink); background:var(--paper); border:var(--line); cursor:pointer; text-transform:uppercase; }
-  #theme:hover, #theme:focus-visible { color:var(--paper); background:var(--ink); }
+  .info { display:grid; grid-template-columns:repeat(auto-fit,minmax(14rem,1fr)); gap:1px; background:#444; border-bottom:var(--line); margin-top:2rem; border-top:var(--line); }
+  .info section { background:var(--paper); padding:.75rem 1rem 1rem; }
+  .info h2 { margin:0 0 .75rem; font-size:1.5rem; font-weight:400; text-transform:uppercase; }
+  .info ul { list-style:none; margin:0; padding:0; line-height:1.6; }
+  :root[data-theme="light"] .info { background:#000; }
+  #theme { width:100%; margin:1rem 0 0; padding:.5rem 1rem; font:inherit; font-size:1.5rem; text-align:left; text-transform:uppercase; color:var(--ink); background:var(--paper); border:0; border-top:var(--line); cursor:pointer; transition:color .25s var(--ease), background .25s var(--ease); }
+  #theme:hover, #theme:focus-visible { color:var(--paper); background:var(--ink); outline:none; }
+  @font-face { font-family:nf; src:url(data:font/woff2;base64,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) format("woff2"); }
+  nav a i { font-family:nf; font-style:normal; margin-right:-.25rem; width:1.5em; flex:none; }
+  nav a b { font-weight:400; margin-right:auto; }
 </style>
 <script>
   try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch (e) {}
@@ -47,16 +55,53 @@
 
 <nav>
   <ul>
-    <li><a style="--i:0" href="https://signal.org/">Signal: xkeyscore.01</a></li>
-    <li><a style="--i:1" rel="me" href="https://github.com/KrzysztofMarciniak">GitHub</a></li>
-<li><a style="--i:2" rel="me" href="https://git.kmarciniak.pl/">cgit <span>GitHub mirror</span></a></li>
-    <li><a style="--i:3" rel="me" href="https://www.linkedin.com/in/krzysztofmarciniakit/">LinkedIn</a></li>
-    <li><a style="--i:4" rel="me" href="https://tryhackme.com/p/KrzysztofMar">TryHackMe</a></li>
-    <li><a style="--i:5" rel="me" href="https://leetcode.com/u/krzysztofmarciniak/">LeetCode</a></li>
-    <li><a style="--i:6" href="https://github.com/KrzysztofMarciniak/KrzysztofMarciniak.github.io">Source <span>website</span></a></li>
-    <li><a style="--i:7" href="https://github.com/KrzysztofMarciniak/cgit-config">Source <span>cgit</span></a></li>
+    <li><a style="--i:0" href="https://signal.org/"><i aria-hidden="true">&#xf075;</i><b>Signal: xkeyscore.01</b></a></li>
+    <li><a style="--i:1" id="mail" href="#" role="button"><i aria-hidden="true">&#xf0e0;</i><b>Mail</b> <span>click to view</span></a></li>
+    <li><a style="--i:2" rel="me" href="https://github.com/KrzysztofMarciniak"><i aria-hidden="true">&#xf09b;</i><b>GitHub</b></a></li>
+<li><a style="--i:3" rel="me" href="https://git.kmarciniak.pl/"><i aria-hidden="true">&#xf1d3;</i><b>cgit</b> <span>GitHub mirror</span></a></li>
+    <li><a style="--i:4" rel="me" href="https://www.linkedin.com/in/krzysztofmarciniakit/"><i aria-hidden="true">&#xf0e1;</i><b>LinkedIn</b></a></li>
+    <li><a style="--i:5" rel="me" href="https://tryhackme.com/p/KrzysztofMar"><i aria-hidden="true">&#xf023;</i><b>TryHackMe</b></a></li>
+    <li><a style="--i:6" rel="me" href="https://leetcode.com/u/krzysztofmarciniak/"><i aria-hidden="true">&#xf121;</i><b>LeetCode</b></a></li>
+    <li><a style="--i:7" href="https://github.com/KrzysztofMarciniak/KrzysztofMarciniak.github.io"><i aria-hidden="true">&#xf121;</i><b>Source</b> <span>website</span></a></li>
+    <li><a style="--i:8" href="https://github.com/KrzysztofMarciniak/cgit-config"><i aria-hidden="true">&#xf121;</i><b>Source</b> <span>cgit</span></a></li>
   </ul>
 </nav>
+
+<div class="info">
+  <section>
+    <h2>Interests</h2>
+    <ul>
+      <li>Operating systems</li>
+      <li>Window managers</li>
+      <li>Compilers</li>
+      <li>Databases</li>
+      <li>Security</li>
+      <li>Minimal software</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Languages</h2>
+    <ul>
+      <li>C</li>
+      <li>C++</li>
+      <li>POSIX shell</li>
+      <li>Go</li>
+      <li>PHP</li>
+      <li>Emacs Lisp</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Infrastructure</h2>
+    <ul>
+      <li>Self-hosted cgit</li>
+      <li>GitHub mirror</li>
+      <li>GitHub Pages</li>
+      <li>OpenBSD</li>
+      <li>Alpine Linux</li>
+      <li>Guix</li>
+    </ul>
+  </section>
+</div>
 
 <h1>
   <span class="line"><span class="word">Krzysztof</span></span>
@@ -71,6 +116,16 @@
     var t = r.dataset.theme === 'light' ? 'dark' : 'light';
     r.dataset.theme = t;
     try { localStorage.setItem('theme', t); } catch (e) {}
+  };
+  // placeholder: change user and domain
+  document.getElementById('mail').onclick = function (e) {
+    if (this.dataset.shown) return;
+    e.preventDefault();
+    var a = ['you', ['example', 'com'].join('.')].join(String.fromCharCode(64));
+    this.href = 'mailto:' + a;
+    this.querySelector('span').textContent = a;
+    this.removeAttribute('role');
+    this.dataset.shown = 1;
   };
 </script>
 </body>
